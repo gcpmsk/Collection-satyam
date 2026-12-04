@@ -12,3 +12,4 @@ android/key.properties
 android/*.jks
 .idea/
 *.iml
+release/
