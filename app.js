@@ -80,6 +80,15 @@ function doLogout(silent) {
 }
 $('#logoutBtn').addEventListener('click', () => doLogout());
 setInterval(() => { if (USER && USER.exp < Date.now()) doLogout(true); }, 20000);
+/* ---------------- BOTTOM NAV (Home / Back / Refresh / Logout) ---------------- */
+(function nav() {
+  const closeAll = () => { if (!$('#modal').classList.contains('hidden')) { closeModal(); return true; }
+    const b = $('#cBack') || $('#vx'); if (b) { b.click(); return true; } return false; };
+  $('#navHome').onclick = () => { closeModal(); const v = $('#view'); if (USER && v.innerHTML) { v.innerHTML = ''; $('#menu').classList.remove('hidden'); navSave({}); laterBadge(); } window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  $('#navBack').onclick = () => { if (!closeAll()) toast('पीछे कुछ नहीं है'); };
+  $('#navRefresh').onclick = () => location.reload();
+  $('#navLogout').onclick = () => { if (!USER) return toast('Login नहीं है'); if (confirm('Logout करना चाहते हैं?')) doLogout(); };
+})();
 /* boot() सबसे नीचे चलता है (सारे state declare होने के बाद) */
 
 
