@@ -79,3 +79,10 @@ Adminer खोलें (`http://140.245.7.25:5051`) → DB `postgres`, Schema `
 
 ## 🧾 WhatsApp Receipt (auto) + double-payment guard
 Payment Save hote hi customer ko Meta template `satyam_payment_receipt` automatic jaata hai (ek payment = ek receipt). Save par double click / network retry se ab 2 payment nahi banti (`req_id`). Failed receipts main app me 💬 WhatsApp → 🧾 Receipts me dikhti hain. Pura setup: `WHATSAPP-RECEIPT-SETUP.md`. Cloudflare env: `WA_TOKEN`, `WA_PHONE_ID`, `WA_RECEIPT_PARAMS`.
+
+## UI v3 (Web + App)
+* Top header से **Logout हटाया** — Logout अब सिर्फ़ नीचे floating bar में (Home / Back / Refresh / Logout, SVG icons)
+* Header में avatar, greeting (Suprabhat / Namaste / ...) और आज की तारीख़
+* **Developed by Avinash** अब पूरा दिखता है (typing/cut नहीं) — gold shimmer + sparkle, login screen पर भी
+* Login screen पर bottom nav (Home/Back/Logout) नहीं दिखता, सिर्फ़ Developed by
+* Flutter app logout अब `window.sgLogout()` call करता है

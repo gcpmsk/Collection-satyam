@@ -12,7 +12,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="">
 
 <!-- ================= LOGIN ================= -->
 <div id="loginScreen" class="screen login-wrap">
@@ -40,8 +40,11 @@
 <!-- ================= DASHBOARD ================= -->
 <div id="dashScreen" class="screen dash hidden">
   <header class="topbar">
-    <div><b>SATYAM GOLD</b><small id="whoami"></small></div>
-    <button class="logout" id="logoutBtn">⏻ Logout</button>
+    <div class="tb-l">
+      <div class="tb-av">SG</div>
+      <div class="tb-t"><span class="tb-hi" id="tbHi">Namaste</span><b>SATYAM GOLD</b><small id="whoami"></small></div>
+    </div>
+    <div class="tb-date"><span id="tbDay"></span><b id="tbDt"></b></div>
   </header>
   <div id="menu" class="main-menu"></div>
   <div id="view"></div>
@@ -54,12 +57,12 @@
 <!-- ================= BOTTOM NAV (App जैसा) + Developed by ================= -->
 <nav id="appNav">
   <div class="nav-pill">
-    <button class="nav-it" id="navHome"><i>&#127968;</i>Home</button>
-    <button class="nav-it" id="navBack"><i>&#8592;</i>Back</button>
-    <button class="nav-it" id="navRefresh"><i>&#8635;</i>Refresh</button>
-    <button class="nav-it lo" id="navLogout"><i>&#9211;</i>Logout</button>
+    <button class="nav-it" id="navHome"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h4.5v-6h4v6h4.5V10"/></svg></i><span>Home</span></button>
+    <button class="nav-it" id="navBack"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></i><span>Back</span></button>
+    <button class="nav-it" id="navRefresh"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></i><span>Refresh</span></button>
+    <button class="nav-it lo" id="navLogout"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></i><span>Logout</span></button>
   </div>
-  <div class="devby"><span class="sp">&#10022;</span><span class="tx">Developed by Avinash</span></div>
+  <div class="devby"><span class="sp">&#10022;</span><span class="tx">Developed by Avinash</span><span class="sp">&#10022;</span></div>
 </nav>
 
 <script src="app.js"></script>

@@ -66,7 +66,7 @@ function startSession(d) {
   enterDash(d.user);
 }
 function enterDash(u) {
-  USER = u; $('#loginScreen').classList.add('hidden'); $('#dashScreen').classList.remove('hidden'); startPoll();
+  USER = u; setAuthed(true); tickHead(); $('#loginScreen').classList.add('hidden'); $('#dashScreen').classList.remove('hidden'); startPoll();
   $('#whoami').textContent = u.role === 'admin' ? 'Owner' : `👤 ${u.name} · Area: ${(u.areas || []).join(', ')} · Logout ${new Date(u.exp).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}`;
   clearTimeout(LOGOUT_TIMER);
   const left = u.exp - Date.now(); if (left <= 0) return doLogout(true);
@@ -74,11 +74,19 @@ function enterDash(u) {
   renderMenu();
 }
 function doLogout(silent) {
-  clearSession(); USER = null; clearTimeout(LOGOUT_TIMER); stopPoll();
+  clearSession(); USER = null; setAuthed(false); clearTimeout(LOGOUT_TIMER); stopPoll();
   $('#view').innerHTML = ''; $('#dashScreen').classList.add('hidden'); $('#loginScreen').classList.remove('hidden'); closeModal();
   if (!silent) toast('Logout ✔');
 }
-$('#logoutBtn').addEventListener('click', () => doLogout());
+window.sgLogout = () => doLogout();          /* Flutter app इसी को call करता है */
+function setAuthed(on) { document.body.classList.toggle('authed', !!on); }
+function tickHead() {
+  const n = new Date(), hr = n.getHours();
+  $('#tbHi').textContent = hr < 12 ? 'Suprabhat' : hr < 17 ? 'Namaste' : hr < 21 ? 'Shubh Sandhya' : 'Shubh Ratri';
+  $('#tbDay').textContent = n.toLocaleDateString('en-IN', { weekday: 'short' });
+  $('#tbDt').textContent = n.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+setInterval(tickHead, 60000); tickHead();
 setInterval(() => { if (USER && USER.exp < Date.now()) doLogout(true); }, 20000);
 /* ---------------- BOTTOM NAV (Home / Back / Refresh / Logout) ---------------- */
 (function nav() {

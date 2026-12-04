@@ -153,9 +153,6 @@ const String _injectJs = r'''
   };
   navigator.canShare=function(){return true;};
   document.documentElement.classList.add('in-app');
-  var st=document.createElement('style');
-  st.textContent='#logoutBtn{display:none!important}';
-  document.head.appendChild(st);
 })();
 ''';
 
@@ -250,7 +247,7 @@ class _WebShellState extends State<WebShell> {
       ),
     );
     if (ok == true) {
-      await _wc.runJavaScript("var b=document.getElementById('logoutBtn'); if(b) b.click();");
+      await _wc.runJavaScript("if(window.sgLogout) window.sgLogout();");
     }
   }
 
@@ -429,7 +426,7 @@ class _DevCredit extends StatefulWidget {
 
 class _DevCreditState extends State<_DevCredit> with SingleTickerProviderStateMixin {
   late final AnimationController _c =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 4200))..repeat();
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 3500))..repeat();
 
   static const String _txt = 'Developed by Avinash';
 
@@ -441,37 +438,29 @@ class _DevCreditState extends State<_DevCredit> with SingleTickerProviderStateMi
 
   @override
   Widget build(BuildContext context) {
+    // पूरा text हमेशा दिखता है (typing/cut नहीं) — सिर्फ़ gold shimmer चलता है
     return AnimatedBuilder(
       animation: _c,
       builder: (_, __) {
-        final t = _c.value;
-        // 0-0.35 typing, 0.35-0.85 hold with shimmer, 0.85-1 fade out
-        final typed = (t / 0.35).clamp(0.0, 1.0);
-        final n = (typed * _txt.length).round();
-        final fadeOut = t > 0.85 ? 1 - (t - 0.85) / 0.15 : 1.0;
-        final sh = ((t - 0.35) / 0.5).clamp(0.0, 1.0);
-        return Opacity(
-          opacity: fadeOut,
-          child: Transform.translate(
-            offset: Offset(0, (1 - typed) * 6),
-            child: ShaderMask(
-              blendMode: BlendMode.srcIn,
-              shaderCallback: (r) => LinearGradient(
-                colors: const [kChar, kGold, Color(0xFFB07A00), kGold, kChar],
-                stops: const [0.0, 0.35, 0.5, 0.65, 1.0],
-                begin: Alignment(-2 + 4 * sh, 0),
-                end: Alignment(-1 + 4 * sh, 0),
-                tileMode: TileMode.clamp,
-              ).createShader(r),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.auto_awesome, size: 11, color: Colors.white),
-                const SizedBox(width: 5),
-                Text(_txt.substring(0, n),
-                    style: const TextStyle(
-                        fontSize: 10.5, fontWeight: FontWeight.w700, letterSpacing: 1.4, color: Colors.white)),
-              ]),
-            ),
-          ),
+        final sh = _c.value;
+        return ShaderMask(
+          blendMode: BlendMode.srcIn,
+          shaderCallback: (r) => LinearGradient(
+            colors: const [Color(0xFF7A1218), kGold, Color(0xFFB07A00), kGold, Color(0xFF7A1218)],
+            stops: const [0.0, 0.35, 0.5, 0.65, 1.0],
+            begin: Alignment(-2 + 4 * sh, 0),
+            end: Alignment(-1 + 4 * sh, 0),
+            tileMode: TileMode.clamp,
+          ).createShader(r),
+          child: const Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(Icons.auto_awesome, size: 12, color: Colors.white),
+            SizedBox(width: 6),
+            Text(_txt,
+                style: TextStyle(
+                    fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Colors.white)),
+            SizedBox(width: 6),
+            Icon(Icons.auto_awesome, size: 12, color: Colors.white),
+          ]),
         );
       },
     );
